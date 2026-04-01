@@ -1,0 +1,109 @@
+{
+  "transactions": [
+    {
+      "id": "t-001",
+      "customerId": "c-alice",
+      "customerName": "Alice Chen",
+      "date": "2025-10-08",
+      "amount": 47.5
+    },
+    {
+      "id": "t-002",
+      "customerId": "c-alice",
+      "customerName": "Alice Chen",
+      "date": "2025-10-22",
+      "amount": 120
+    },
+    {
+      "id": "t-003",
+      "customerId": "c-bob",
+      "customerName": "Bob Martinez",
+      "date": "2025-11-03",
+      "amount": 75.25
+    },
+    {
+      "id": "t-004",
+      "customerId": "c-bob",
+      "customerName": "Bob Martinez",
+      "date": "2025-11-18",
+      "amount": 200
+    },
+    {
+      "id": "t-005",
+      "customerId": "c-dana",
+      "customerName": "Dana Okonkwo",
+      "date": "2025-11-29",
+      "amount": 99.99
+    },
+    {
+      "id": "t-006",
+      "customerId": "c-alice",
+      "customerName": "Alice Chen",
+      "date": "2025-12-05",
+      "amount": 52
+    },
+    {
+      "id": "t-007",
+      "customerId": "c-bob",
+      "customerName": "Bob Martinez",
+      "date": "2025-12-12",
+      "amount": 150.5
+    },
+    {
+      "id": "t-008",
+      "customerId": "c-dana",
+      "customerName": "Dana Okonkwo",
+      "date": "2025-12-20",
+      "amount": 88
+    },
+    {
+      "id": "t-009",
+      "customerId": "c-eric",
+      "customerName": "Eric Patel",
+      "date": "2026-01-07",
+      "amount": 340
+    },
+    {
+      "id": "t-010",
+      "customerId": "c-alice",
+      "customerName": "Alice Chen",
+      "date": "2026-01-14",
+      "amount": 63.4
+    },
+    {
+      "id": "t-011",
+      "customerId": "c-bob",
+      "customerName": "Bob Martinez",
+      "date": "2026-01-21",
+      "amount": 115
+    },
+    {
+      "id": "t-012",
+      "customerId": "c-dana",
+      "customerName": "Dana Okonkwo",
+      "date": "2026-02-02",
+      "amount": 49
+    },
+    {
+      "id": "t-013",
+      "customerId": "c-dana",
+      "customerName": "Dana Okonkwo",
+      "date": "2026-02-14",
+      "amount": 101
+    },
+    {
+      "id": "t-014",
+      "customerId": "c-eric",
+      "customerName": "Eric Patel",
+      "date": "2026-02-28",
+      "amount": 60
+    },
+    {
+      "id": "t-015",
+      "customerId": "c-alice",
+      "customerName": "Alice Chen",
+      "date": "2026-03-10",
+      "amount": 180
+    }
+  ]
+}

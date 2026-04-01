@@ -1,0 +1,28 @@
+import { useState, useEffect, useCallback } from 'react'
+import { fetchTransactions } from '../services/transactionService'
+
+export function useTransactions() {
+  const [transactions, setTransactions] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const data = await fetchTransactions()
+      setTransactions(data.transactions)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Failed to load transactions')
+      setTransactions([])
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    load()
+  }, [load])
+
+  return { transactions, loading, error, refetch: load }
+}
