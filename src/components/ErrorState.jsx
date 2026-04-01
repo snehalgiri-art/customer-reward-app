@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 
+/** Fetch failure UI; optional `onRetry` re-runs the loader from the parent. */
 export function ErrorState({ message, onRetry }) {
   return (
     <div className="state state--error" role="alert">

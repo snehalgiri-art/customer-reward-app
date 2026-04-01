@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types'
 import { formatMonthLabel } from '../utils/rewardPoints'
 
+/**
+ * Controlled filters. Month options: full Jan–Dec for past years; current year only
+ * through the last completed calendar month. Values are 0–11 or "all".
+ */
 export function FilterBar({
   year,
   yearOptions,

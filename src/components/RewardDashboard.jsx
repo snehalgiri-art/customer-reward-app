@@ -3,11 +3,15 @@ import { useTransactions } from '../hooks/useTransactions'
 import { useRewardFilters } from '../hooks/useRewardFilters'
 import { useRewardSummary } from '../hooks/useRewardSummary'
 import { FilterBar } from './FilterBar'
-import { RewardsTable } from './RewardsTable'
 import { SummaryCard } from './SummaryCard'
+import { CustomerMonthMatrix } from './CustomerMonthMatrix'
 import { LoadingState } from './LoadingState'
 import { ErrorState } from './ErrorState'
+import { formatMonthLabel } from '../utils/rewardPoints'
 
+/**
+ * Filters → one table: customer name(s), three month columns, total = sum of those months.
+ */
 export function RewardDashboard() {
   const { transactions, loading, error, refetch } = useTransactions()
   const {
@@ -33,10 +37,12 @@ export function RewardDashboard() {
     [year, month, customerId, allValue],
   )
 
-  const { perCustomer, perMonth, total } = useRewardSummary(
-    transactions,
-    filterArgs,
-  )
+  const { customerMonthMatrix } = useRewardSummary(transactions, filterArgs)
+
+  const anchorMonthLabel =
+    month !== allValue && typeof month === 'number'
+      ? formatMonthLabel(month)
+      : ''
 
   const onYearChange = useCallback(
     (y) => {
@@ -59,26 +65,6 @@ export function RewardDashboard() {
     [setCustomerId],
   )
 
-  const customerRows = useMemo(
-    () =>
-      perCustomer.map((c) => ({
-        key: c.customerId,
-        customerName: c.customerName,
-        points: c.points,
-      })),
-    [perCustomer],
-  )
-
-  const monthRows = useMemo(
-    () =>
-      perMonth.map((m) => ({
-        key: m.key,
-        label: `${m.label} ${m.year}`,
-        points: m.points,
-      })),
-    [perMonth],
-  )
-
   if (loading) {
     return <LoadingState />
   }
@@ -91,10 +77,7 @@ export function RewardDashboard() {
     <div className="dashboard">
       <header className="dashboard__header">
         <h1>Customer reward points</h1>
-        <p className="dashboard__lede">
-          Points are computed per transaction: 1 point per whole dollar from $51–$100,
-          and 2 points per whole dollar over $100.
-        </p>
+        
       </header>
 
       <FilterBar
@@ -110,22 +93,25 @@ export function RewardDashboard() {
         allValue={allValue}
       />
 
-      <SummaryCard totalPoints={total} />
-
-      <div className="dashboard__grid">
-        <RewardsTable
-          title="Points per customer"
-          rows={customerRows}
-          nameKey="customerName"
-          pointsKey="points"
-        />
-        <RewardsTable
-          title="Points per month (selected year)"
-          rows={monthRows}
-          nameKey="label"
-          pointsKey="points"
-        />
-      </div>
+      {customerMonthMatrix && year != null ? (
+        <>
+          <CustomerMonthMatrix
+            year={year}
+            anchorMonthLabel={anchorMonthLabel}
+            monthColumns={customerMonthMatrix.monthColumns}
+            rows={customerMonthMatrix.rows}
+          />
+          <SummaryCard
+            totalPoints={customerMonthMatrix.periodGrandTotal}
+            label="Total Points"
+          />
+        </>
+      ) : (
+        <p className="dashboard__hint">
+          Select a <strong>month</strong> (not &quot;All months&quot;) to load the latest
+          three calendar months for the chosen year and customer filter.
+        </p>
+      )}
     </div>
   )
 }

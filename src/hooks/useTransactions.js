@@ -1,6 +1,10 @@
 import { useState, useEffect, useCallback } from 'react'
 import { fetchTransactions } from '../services/transactionService'
 
+/**
+ * Loads all transactions once on mount (and exposes `refetch` for retries).
+ * Keeps loading / error in sync with the async service call.
+ */
 export function useTransactions() {
   const [transactions, setTransactions] = useState([])
   const [loading, setLoading] = useState(true)

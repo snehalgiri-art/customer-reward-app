@@ -1,3 +1,9 @@
+/* --------------------------------------------------------------------------
+   Reward dashboard — light, minimal UI
+   Uses scoped variables so this shell stays readable even if global :root
+   follows system dark mode (see index.css).
+   -------------------------------------------------------------------------- */
+/* Match app shell so no dark “bleed” from system theme outside .app */
 #root {
   width: 100%;
   max-width: none;
@@ -5,12 +11,34 @@
   text-align: start;
   border: none;
   min-height: 100vh;
+  color-scheme: light;
+  background: #eef1f6;
 }
 
 .app {
+  /* Prefer light native controls (scrollbars, inputs) inside the app */
+  color-scheme: light;
+
+  --page-bg: #eef1f6;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --text-label: #64748b;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --points: #1d4ed8;
+  --ring: rgba(37, 99, 235, 0.25);
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --radius: 10px;
+  --radius-sm: 8px;
+
   min-height: 100vh;
-  background: #0f1419;
-  color: #e6edf3;
+  background: var(--page-bg);
+  color: var(--text);
 }
 
 .dashboard {
@@ -26,98 +54,146 @@
 .dashboard__header h1 {
   margin: 0 0 0.5rem;
   font-size: 1.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1.2;
 }
 
-.dashboard__lede {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #8b949e;
-}
 
+
+/* Filters: card on light gray page */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem 1.5rem;
   margin-bottom: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: #161b22;
-  border: 1px solid #30363d;
-  border-radius: 8px;
+  padding: 1.125rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
 }
 
 .filter-bar__field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  min-width: 160px;
+  gap: 0.4rem;
+  min-width: 168px;
 }
 
 .filter-bar__label {
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.6875rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #8b949e;
+  letter-spacing: 0.06em;
+  color: var(--text-label);
 }
 
 .filter-bar__select {
-  padding: 0.5rem 0.65rem;
-  font-size: 0.95rem;
-  color: #e6edf3;
-  background: #0d1117;
-  border: 1px solid #30363d;
-  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.filter-bar__select:hover {
+  border-color: var(--border-strong);
+}
+
+.filter-bar__select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* Total points: prominent but not a heavy slab */
 .summary-card {
   margin-bottom: 1.5rem;
   padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, #1f6feb22, #161b22);
-  border: 1px solid #388bfd44;
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  border-left: 4px solid var(--accent);
+}
+
+.summary-card__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
 }
 
 .summary-card h2 {
-  margin: 0 0 0.35rem;
-  font-size: 0.8rem;
-  font-weight: 600;
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #8b949e;
+  letter-spacing: 0.07em;
+  color: var(--text-label);
 }
 
 .summary-card__value {
   margin: 0;
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: #58a6ff;
+  color: var(--points);
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-.dashboard__grid {
-  display: grid;
-  gap: 1.5rem;
+.dashboard__hint {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
 }
 
-@media (min-width: 720px) {
-  .dashboard__grid {
-    grid-template-columns: 1fr 1fr;
-  }
+.customer-matrix {
+  margin-bottom: 1.5rem;
 }
 
+.customer-matrix__th-num,
+.customer-matrix__td-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.customer-matrix__th-total,
+.customer-matrix__td-total {
+  font-weight: 800;
+}
+
+.customer-matrix + .summary-card {
+  margin-top: 0.25rem;
+}
+
+/* Section titles above tables — high contrast */
 .rewards-table-wrap__title {
-  margin: 0 0 0.75rem;
-  font-size: 1rem;
-  font-weight: 600;
+  margin: 0 0 0.625rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
 }
 
 .table-scroll {
   overflow-x: auto;
-  border: 1px solid #30363d;
-  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .rewards-table {
@@ -128,63 +204,78 @@
 
 .rewards-table th,
 .rewards-table td {
-  padding: 0.65rem 1rem;
+  padding: 0.7rem 1rem;
   text-align: left;
-  border-bottom: 1px solid #21262d;
+  border-bottom: 1px solid var(--border);
 }
 
 .rewards-table th {
-  background: #161b22;
-  font-weight: 600;
-  color: #8b949e;
+  background: var(--surface-subtle);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
 }
 
 .rewards-table tbody tr:last-child td {
   border-bottom: none;
 }
 
+.rewards-table tbody tr:hover td {
+  background: rgba(248, 250, 252, 0.85);
+}
+
 .rewards-table td:last-child {
   font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  color: #79c0ff;
+  font-weight: 700;
+  color: var(--points);
 }
 
 .rewards-table__empty {
-  color: #8b949e;
+  color: var(--text-muted);
   font-weight: 400;
 }
 
 .state {
-  max-width: 480px;
+  max-width: 420px;
   margin: 4rem auto;
-  padding: 1.5rem;
+  padding: 1.5rem 1.25rem;
   text-align: center;
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .state--loading {
-  background: #161b22;
-  border: 1px solid #30363d;
-  color: #8b949e;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-muted);
 }
 
 .state--error {
-  background: #3d131922;
-  border: 1px solid #f8514966;
-  color: #ff7b72;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
 }
 
 .btn {
   margin-top: 1rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.125rem;
   font-size: 0.9rem;
-  color: #e6edf3;
-  background: #238636;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .btn:hover {
-  background: #2ea043;
+  background: var(--accent-hover);
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
 }

@@ -1,8 +1,11 @@
 import { useState, useMemo, useCallback } from 'react'
 import { getYearMonthFromDateString } from '../utils/rewardPoints'
+import { getSelectableMonthIndicesForYear } from '../utils/monthOptions'
 
+/** Sentinel: “no single month” — show all months in the selected year. */
 const ALL = 'all'
 
+/** Distinct years present in data, newest first (for the year dropdown). */
 function uniqueSortedYears(transactions) {
   const years = new Set()
   for (const tx of transactions) {
@@ -12,15 +15,7 @@ function uniqueSortedYears(transactions) {
   return [...years].sort((a, b) => b - a)
 }
 
-function uniqueMonthsForYear(transactions, year) {
-  const months = new Set()
-  for (const tx of transactions) {
-    const ym = getYearMonthFromDateString(tx.date)
-    if (ym && ym.year === year) months.add(ym.monthIndex)
-  }
-  return [...months].sort((a, b) => b - a)
-}
-
+/** One entry per customerId, sorted by display name. */
 function uniqueCustomers(transactions) {
   const map = new Map()
   for (const tx of transactions) {
@@ -34,6 +29,14 @@ function uniqueCustomers(transactions) {
   return [...map.values()].sort((a, b) => a.name.localeCompare(b.name))
 }
 
+/**
+ * Filter state + option lists derived from the transaction list.
+ *
+ * Month dropdown:
+ * - Completed past years → all 12 months (so users can pick any month).
+ * - Current year → Jan through last completed month only (e.g. 2026 through March
+ *   while “today” is in April 2026).
+ */
 export function useRewardFilters(transactions) {
   const yearOptions = useMemo(
     () => uniqueSortedYears(transactions),
@@ -54,8 +57,8 @@ export function useRewardFilters(transactions) {
 
   const monthOptions = useMemo(() => {
     if (year == null) return []
-    return uniqueMonthsForYear(transactions, year)
-  }, [transactions, year])
+    return getSelectableMonthIndicesForYear(year)
+  }, [year])
 
   const month = useMemo(() => {
     if (monthSelection === ALL) return ALL
